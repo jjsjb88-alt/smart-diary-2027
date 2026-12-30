@@ -1,0 +1,105 @@
+#diary{max-width:1600px;margin:auto;padding-top:0;--pad:clamp(20px,3vw,53px);padding-inline:var(--pad)}
+#diary .page-head{margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);gap:20px}
+#diary .page-head a{margin-left:auto;color:inherit;font-size:14px}
+.agenda-bar,.views,#monthBar,#types,.agenda-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.agenda-bar{margin:23px 0 16px;gap:14px}
+.agenda-bar button,#types button{border-color:var(--line);font-weight:550}
+#whichMonth{letter-spacing:-.045em;font-size:24px;font-variant-numeric:tabular-nums}
+#monthBar [data-step]{font-size:24px;padding:0 10px;border:0}
+#findSchool{margin-left:auto;min-width:165px;width:22%;font-size:15px}
+#types{border-bottom:1px solid var(--line);padding-bottom:16px;gap:6px}
+#types button{padding:6px 11px}
+#diary :is(.views,#types) [aria-pressed=true],#mySchools[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#diary [data-kind]{--tone:#686f78}
+#diary [data-kind="0"]{--tone:#047b94}
+#diary [data-kind="1"]{--tone:#c12840}
+#diary [data-kind="2"]{--tone:#ab5c00}
+#diary [data-kind="3"]{--tone:#3f69ae}
+#diary [data-kind="4"]{--tone:#ba2789}
+#diary [data-kind="5"]{--tone:#3558d4}
+#diary [data-kind="6"]{--tone:#137550}
+#diary [data-kind="7"]{--tone:#7943bd}
+#diary [data-kind="8"]{--tone:#4d7730}
+#types button:not(:first-child):before,.snippet:before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--tone);vertical-align:1px}
+#types button[aria-pressed=true]:before{box-shadow:0 0 0 1px #fff}
+.agenda-status{font-size:13px;justify-content:space-between;margin:12px 0;color:var(--muted)}
+.diary-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(294px,27%);gap:24px}
+#monthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);align-self:start}
+#monthGrid>b,#monthGrid>span{background:var(--tint);text-align:center;padding:6px;font-size:13px}
+#monthGrid>:nth-child(7n+1){color:#b22d35}
+#monthGrid>:nth-child(7n){color:#20519d}
+#monthGrid button{position:relative;border:0;display:flex;flex-direction:column;align-items:stretch;text-align:left;min-height:101px;border-radius:0;outline-offset:-3px;gap:2px;padding:6px 8px;line-height:1.4;font-size:15px}
+#monthGrid button[aria-current]{background:#fff7d6}
+#monthGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);background:var(--gold)}
+#monthGrid small{position:absolute;right:7px;top:7px;color:#434c59;font-size:12px;font-weight:600}
+.snippet,#monthGrid em{font-size:13px;font-weight:510;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#222833}
+#monthGrid em{font-weight:650;font-style:normal;font-size:12px;padding-left:13px}
+#agenda{min-width:0;max-height:min(75vh,660px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+#agenda h2{position:sticky;top:0;z-index:1;background:white;padding:10px 0;margin:0;border-top:2px solid var(--ink)}
+#agenda article{padding:12px 0;border-top:1px solid var(--line)}
+#agenda article>div{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+#agenda button{border:0;padding:0 3px;font-size:20px;line-height:1.2}
+#agenda button[aria-pressed=true]{color:#a66c00}
+#agenda a{margin-left:auto;text-decoration:none;color:var(--muted);font-size:12px}
+#agenda p{margin:5px 0 0;font-size:14px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+#agenda .event-code{display:inline-block;font-size:12px;color:var(--tone);background:color-mix(in srgb,var(--tone) 8%,white);font-weight:650;padding:3px 6px;margin-right:6px}
+#monthGrid[hidden]+#agenda{grid-column:1/-1;max-height:none}
+#monthGrid[hidden]+#agenda article{display:grid;grid-template-columns:minmax(190px,25%) 100px 100px 1fr;align-items:center;gap:10px}
+#monthGrid[hidden]+#agenda article p{grid-column:4;margin:0}
+@media(max-width:1050px){.diary-body{gap:12px}#monthGrid button{padding-inline:5px}.snippet{font-size:12px}}
+@media(max-width:850px){
+  .diary-body{grid-template-columns:100%}
+  #monthGrid button{min-height:65px}
+  #agenda{max-height:none}
+  #findSchool{margin-left:0;flex:auto}
+  #diary .page-head{gap:9px}
+  #diary .page-head a{font-size:12px}
+  #monthGrid[hidden]+#agenda article{display:block}
+  #types{flex-wrap:nowrap;overflow:auto}
+  #types button{flex:none}
+}
+#studentSearch,#studentSearch label,#scheduleMatches,#shareResult:not(:empty){display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#studentSearch{margin-top:18px}
+#studentSearch label{font-weight:700;flex-direction:row}
+#studentSearch input{font-size:15px;width:200px;font-weight:450}
+#scheduleMatches button span{font-size:13px;margin-left:8px;color:var(--muted)}
+#shareResult:not(:empty){background:#fff8de;padding:12px;font-size:14px}
+#shareResult input{min-width:140px;flex:1}
+#revokeStudent{color:#ac2c31}
+#studentAgenda{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+#studentAgenda>span{color:var(--muted)}
+.student-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.student-title strong{font-size:21px;letter-spacing:-.04em}
+#studentAgenda button{font-size:14px;min-height:32px;padding:5px 10px}
+#studentAgenda details{margin-left:auto}
+#studentAgenda details>div{margin:5px 0}
+#studentAgenda p{width:100%;color:#9f4011;margin:0}
+.exam-alerts{display:flex;flex-wrap:wrap;width:100%;gap:8px}
+#diary [data-level="1"]{--flag:#255289;--wash:#eff5fa}
+#diary [data-level="2"]{--flag:#884500;--wash:#fff5df}
+#diary [data-level="3"]{--flag:#b22134;--wash:#fff1f2}
+#studentAgenda .exam-alerts button{border:0;border-left:4px solid var(--flag);background:var(--wash);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;text-align:left;padding:9px 12px}
+.exam-alerts b,.exam-label,.day-warning{color:var(--flag)}
+.exam-alerts button[aria-pressed=true]{box-shadow:inset 0 -2px var(--flag)}
+#monthGrid button[data-level]:not([aria-pressed=true]){background:var(--wash)}
+.day-warning{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exam-label{font-size:13px}
+#agenda .my-unit{display:block;font-size:14px;font-weight:590;margin:9px 0 4px}
+#monthGrid[hidden]+#agenda .my-unit{grid-column:1/-1;grid-row:2;margin-top:0}
+@media(max-width:850px){
+  #studentAgenda details{margin:0}
+  .student-title{gap:7px}
+  #monthGrid button[data-level]:after{content:"!";font-weight:800;color:var(--flag)}
+  #monthGrid .day-warning{display:none}
+}
+@media(max-width:590px){
+  #diary{--pad:14px}
+  #monthBar{order:5;width:100%;justify-content:center}
+  #findSchool{order:4;width:100%}
+  #mySchools{margin-left:auto}
+  #monthGrid button{min-height:54px;font-size:14px}
+  #monthGrid small{position:static;font-size:11px}
+  #monthGrid .snippet,#monthGrid em{display:none}
+  #diary .page-head h1{font-size:22px}
+  #diary .page-head button{font-size:12px}
+}

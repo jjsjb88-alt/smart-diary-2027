@@ -1,0 +1,16 @@
+#diary .page-head button{margin-left:auto}
+footer{padding:18px var(--pad,3vw);font-size:14px;color:var(--muted);text-align:center}
+@media(max-width:590px){
+  #diary{--pad:10px}
+  #diary .page-head{gap:8px;min-height:70px}
+  #diary .page-head h1{font-size:25px}
+  #diary .agenda-bar{margin:12px 0;gap:7px}
+  #diary #monthBar{justify-content:center}
+  #diary #types{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:10px}
+  #types button{flex:none}
+  #diary #monthGrid button{padding:3px;min-height:70px;gap:1px}
+  #diary #monthGrid small{display:none}
+  #diary #monthGrid .snippet,#diary #monthGrid em{display:block;font-size:10px;padding:0}
+  #diary #monthGrid .snippet:before{width:4px;height:4px;margin-right:1px}
+  #diary #agenda{scroll-margin-top:12px}
+}
